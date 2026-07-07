@@ -160,7 +160,7 @@
 			}
 		},
 		"meditate-out": {
-			"loop": "hold_on_last_frame",
+			"loop": "play_once",
 			"animation_length": 1.5,
 			"bones": {
 				"head": {
