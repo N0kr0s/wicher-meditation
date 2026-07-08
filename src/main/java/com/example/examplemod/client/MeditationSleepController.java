@@ -14,6 +14,7 @@ public class MeditationSleepController {
 
 
 
+
     public static void startMeditation() {
 
 
@@ -21,7 +22,12 @@ public class MeditationSleepController {
             return;
 
 
+
+        MeditationMovementController.lock();
+
+
         MeditationAnimationController.playIn();
+
 
 
         // 2 секунды
@@ -48,8 +54,14 @@ public class MeditationSleepController {
         if(timer == 0) {
 
 
+
             Minecraft mc =
                     Minecraft.getInstance();
+
+
+
+            if(mc.player == null)
+                return;
 
 
 
@@ -61,24 +73,34 @@ public class MeditationSleepController {
             if(server != null) {
 
 
-                var player =
+
+                var serverPlayer =
                         server.getPlayerList()
                                 .getPlayer(
                                         mc.player.getUUID()
                                 );
 
 
-                if(player != null) {
+
+                if(serverPlayer != null) {
+
 
 
                     boolean started =
-                            MeditationHandler.meditate(player);
+                            MeditationHandler.meditate(
+                                    serverPlayer
+                            );
 
 
 
                     if(started) {
 
+
+                        MeditationMovementController.unlock();
+
+
                         MeditationClientState.start();
+
 
                     }
 

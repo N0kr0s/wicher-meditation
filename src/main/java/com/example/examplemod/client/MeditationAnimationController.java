@@ -11,6 +11,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
 
 
+
 public class MeditationAnimationController {
 
 
@@ -19,6 +20,9 @@ public class MeditationAnimationController {
                     ExampleMod.MODID,
                     "main"
             );
+
+
+    private static int outTimer = -1;
 
 
 
@@ -35,8 +39,11 @@ public class MeditationAnimationController {
 
 
 
-
     public static void playOut() {
+
+
+        MeditationMovementController.lock();
+
 
         play(
                 ResourceLocation.fromNamespaceAndPath(
@@ -44,6 +51,33 @@ public class MeditationAnimationController {
                         "meditate-out"
                 )
         );
+
+
+        // длительность meditate-out
+        // 30 тиков = 1.5 секунды
+        outTimer = 30;
+
+    }
+
+
+
+
+
+    public static void tick() {
+
+
+        if(outTimer <= 0)
+            return;
+
+
+        outTimer--;
+
+
+        if(outTimer == 0) {
+
+            MeditationMovementController.unlock();
+
+        }
 
     }
 
@@ -72,14 +106,13 @@ public class MeditationAnimationController {
                                 );
 
 
-        if(controller == null){
+        if(controller == null) {
 
             ExampleMod.LOGGER.warn(
                     "Player animation controller not found"
             );
 
             return;
-
         }
 
 

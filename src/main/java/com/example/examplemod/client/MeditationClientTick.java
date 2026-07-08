@@ -1,5 +1,6 @@
 package com.example.examplemod.client;
 
+
 import com.example.examplemod.ExampleMod;
 
 import net.minecraft.client.Minecraft;
@@ -8,6 +9,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+
 
 
 @EventBusSubscriber(
@@ -20,15 +22,20 @@ public class MeditationClientTick {
     private static boolean wasSleeping = false;
 
 
+
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
 
 
-        Minecraft mc = Minecraft.getInstance();
+        Minecraft mc =
+                Minecraft.getInstance();
 
 
-        if (mc.player == null)
+
+        if(mc.player == null)
             return;
+
+
 
 
         boolean sleeping =
@@ -36,21 +43,27 @@ public class MeditationClientTick {
 
 
 
-        if (sleeping && !wasSleeping) {
+
+        if(sleeping && !wasSleeping) {
+
 
             ExampleMod.LOGGER.info(
                     "Client detected sleep start"
             );
 
+
             wasSleeping = true;
+
         }
 
 
 
-        if (!sleeping && wasSleeping) {
+
+        if(!sleeping && wasSleeping) {
 
 
             wasSleeping = false;
+
 
 
             if(MeditationClientState.isMeditating()) {
@@ -59,7 +72,9 @@ public class MeditationClientTick {
                 MeditationAnimationController.playOut();
 
 
+
                 MeditationClientState.stop();
+
 
             }
 
