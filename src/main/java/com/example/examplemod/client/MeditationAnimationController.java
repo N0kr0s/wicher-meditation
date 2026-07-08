@@ -1,0 +1,91 @@
+package com.example.examplemod.client;
+
+
+import com.example.examplemod.ExampleMod;
+
+import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranim.api.PlayerAnimationAccess;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.ResourceLocation;
+
+
+public class MeditationAnimationController {
+
+
+    public static final ResourceLocation ANIMATION_LAYER =
+            ResourceLocation.fromNamespaceAndPath(
+                    ExampleMod.MODID,
+                    "main"
+            );
+
+
+
+    public static void playIn() {
+
+        play(
+                ResourceLocation.fromNamespaceAndPath(
+                        ExampleMod.MODID,
+                        "meditate-in"
+                )
+        );
+
+    }
+
+
+
+
+    public static void playOut() {
+
+        play(
+                ResourceLocation.fromNamespaceAndPath(
+                        ExampleMod.MODID,
+                        "meditate-out"
+                )
+        );
+
+    }
+
+
+
+
+
+    private static void play(ResourceLocation animation) {
+
+
+        LocalPlayer player =
+                Minecraft.getInstance().player;
+
+
+        if(player == null)
+            return;
+
+
+
+        var controller =
+                (PlayerAnimationController)
+                        PlayerAnimationAccess
+                                .getPlayerAnimationLayer(
+                                        player,
+                                        ANIMATION_LAYER
+                                );
+
+
+        if(controller == null){
+
+            ExampleMod.LOGGER.warn(
+                    "Player animation controller not found"
+            );
+
+            return;
+
+        }
+
+
+
+        controller.triggerAnimation(animation);
+
+    }
+
+}

@@ -1,12 +1,17 @@
 package com.example.examplemod;
 
+import com.example.examplemod.client.MeditationAnimationController;
 import com.example.examplemod.client.MeditationClientState;
+import com.example.examplemod.client.MeditationSleepController;
 import com.example.examplemod.sleep.MeditationHandler;
+import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranim.api.PlayerAnimationFactory;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import org.lwjgl.glfw.GLFW;
@@ -17,7 +22,7 @@ public class ExampleModClient {
     public static final KeyMapping MEDITATE = new KeyMapping(
             "key.examplemod.meditate",
             GLFW.GLFW_KEY_G,
-            "key.categories.gameplay"
+            "key.categories.examplemod"
     );
 
     @SubscribeEvent
@@ -30,42 +35,37 @@ public class ExampleModClient {
 
         Minecraft mc = Minecraft.getInstance();
 
-        if (mc.player == null)
+        if(mc.player == null)
             return;
 
-        while (MEDITATE.consumeClick()) {
 
-            ExampleMod.LOGGER.info("Pressed G");
-
-            if (mc.getSingleplayerServer() != null) {
-
-                var serverPlayer = mc.getSingleplayerServer()
-                        .getPlayerList()
-                        .getPlayer(mc.player.getUUID());
-
-                if (serverPlayer != null) {
-
-                    ExampleMod.LOGGER.info("Found ServerPlayer!");
-
-                    boolean started =
-                            MeditationHandler.meditate(serverPlayer);
+        MeditationSleepController.tick();
 
 
-                    if (started) {
-                        MeditationClientState.start();
-                    }
+        while(MEDITATE.consumeClick()) {
 
-                } else {
+            MeditationSleepController.startMeditation();
 
-                    ExampleMod.LOGGER.info("ServerPlayer == null");
-
-                }
-
-            } else {
-
-                ExampleMod.LOGGER.info("Not in singleplayer");
-
-            }
         }
+
+    }
+
+    @SubscribeEvent
+    static void onClientSetup(FMLClientSetupEvent event) {
+
+        event.enqueueWork(() -> {
+
+            PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(
+                    MeditationAnimationController.ANIMATION_LAYER,
+                    1000,
+                    player -> new PlayerAnimationController(
+                            player,
+                            (controller, state, setter) ->
+                                    com.zigythebird.playeranimcore.enums.PlayState.CONTINUE
+                    )
+            );
+
+        });
+
     }
 }

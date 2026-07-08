@@ -55,6 +55,10 @@ public class MeditationClientTick {
 
             if(MeditationClientState.isMeditating()) {
 
+
+                MeditationAnimationController.playOut();
+
+
                 MeditationClientState.stop();
 
             }
