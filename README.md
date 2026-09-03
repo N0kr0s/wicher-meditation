@@ -173,7 +173,7 @@ event.setContinueSleeping(true);
 Файл:
 
 ```
-ExampleModClient.java
+WicherMeditationModClient.java
 ```
 
 Регистрирует:

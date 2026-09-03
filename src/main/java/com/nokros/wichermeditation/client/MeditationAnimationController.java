@@ -1,7 +1,7 @@
-package com.example.examplemod.client;
+package com.nokros.wichermeditation.client;
 
 
-import com.example.examplemod.ExampleMod;
+import com.nokros.wichermeditation.WicherMeditationMod;
 
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationAccess;
@@ -17,7 +17,7 @@ public class MeditationAnimationController {
 
     public static final ResourceLocation ANIMATION_LAYER =
             ResourceLocation.fromNamespaceAndPath(
-                    ExampleMod.MODID,
+                    WicherMeditationMod.MODID,
                     "main"
             );
 
@@ -30,7 +30,7 @@ public class MeditationAnimationController {
 
         play(
                 ResourceLocation.fromNamespaceAndPath(
-                        ExampleMod.MODID,
+                        WicherMeditationMod.MODID,
                         "meditate-in"
                 )
         );
@@ -47,7 +47,7 @@ public class MeditationAnimationController {
 
         play(
                 ResourceLocation.fromNamespaceAndPath(
-                        ExampleMod.MODID,
+                        WicherMeditationMod.MODID,
                         "meditate-out"
                 )
         );
@@ -108,7 +108,7 @@ public class MeditationAnimationController {
 
         if(controller == null) {
 
-            ExampleMod.LOGGER.warn(
+            WicherMeditationMod.LOGGER.warn(
                     "Player animation controller not found"
             );
 

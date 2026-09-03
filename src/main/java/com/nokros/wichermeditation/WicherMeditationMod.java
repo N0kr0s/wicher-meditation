@@ -1,6 +1,6 @@
-package com.example.examplemod;
+package com.nokros.wichermeditation;
 
-import com.example.examplemod.sleep.SleepEvents;
+import com.nokros.wichermeditation.sleep.SleepEvents;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -10,13 +10,13 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.common.NeoForge;
 
-@Mod(ExampleMod.MODID)
-public class ExampleMod {
+@Mod(WicherMeditationMod.MODID)
+public class WicherMeditationMod {
 
-    public static final String MODID = "examplemod";
+    public static final String MODID = "wichermeditation";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public ExampleMod(IEventBus modBus, ModContainer container) {
+    public WicherMeditationMod(IEventBus modBus, ModContainer container) {
 
         NeoForge.EVENT_BUS.register(new SleepEvents());
 

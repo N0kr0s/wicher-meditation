@@ -1,4 +1,4 @@
-package com.example.examplemod.client;
+package com.nokros.wichermeditation.client;
 
 
 import net.minecraft.client.Minecraft;

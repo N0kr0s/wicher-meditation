@@ -1,4 +1,4 @@
-package com.example.examplemod.sleep;
+package com.nokros.wichermeditation.sleep;
 
 import java.util.Set;
 import java.util.UUID;

@@ -1,4 +1,4 @@
-package com.example.examplemod.sleep;
+package com.nokros.wichermeditation.sleep;
 
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.CanContinueSleepingEvent;

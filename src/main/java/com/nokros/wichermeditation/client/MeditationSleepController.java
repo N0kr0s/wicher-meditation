@@ -1,7 +1,7 @@
-package com.example.examplemod.client;
+package com.nokros.wichermeditation.client;
 
 
-import com.example.examplemod.sleep.MeditationHandler;
+import com.nokros.wichermeditation.sleep.MeditationHandler;
 
 import net.minecraft.client.Minecraft;
 

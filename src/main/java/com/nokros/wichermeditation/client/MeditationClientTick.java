@@ -1,7 +1,7 @@
-package com.example.examplemod.client;
+package com.nokros.wichermeditation.client;
 
 
-import com.example.examplemod.ExampleMod;
+import com.nokros.wichermeditation.WicherMeditationMod;
 
 import net.minecraft.client.Minecraft;
 
@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 
 @EventBusSubscriber(
-        modid = ExampleMod.MODID,
+        modid = WicherMeditationMod.MODID,
         value = Dist.CLIENT
 )
 public class MeditationClientTick {
@@ -47,7 +47,7 @@ public class MeditationClientTick {
         if(sleeping && !wasSleeping) {
 
 
-            ExampleMod.LOGGER.info(
+            WicherMeditationMod.LOGGER.info(
                     "Client detected sleep start"
             );
 

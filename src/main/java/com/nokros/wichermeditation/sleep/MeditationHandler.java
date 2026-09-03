@@ -1,6 +1,6 @@
-package com.example.examplemod.sleep;
+package com.nokros.wichermeditation.sleep;
 
-import com.example.examplemod.ExampleMod;
+import com.nokros.wichermeditation.WicherMeditationMod;
 import com.mojang.datafixers.util.Either;
 
 import net.minecraft.core.BlockPos;
@@ -12,7 +12,7 @@ public class MeditationHandler {
 
     public static boolean meditate(ServerPlayer player) {
 
-        ExampleMod.LOGGER.info("Meditation requested.");
+        WicherMeditationMod.LOGGER.info("Meditation requested.");
 
         if (player.isSleeping()) {
 
@@ -33,7 +33,7 @@ public class MeditationHandler {
 
         if (result.left().isPresent()) {
 
-            ExampleMod.LOGGER.info(
+            WicherMeditationMod.LOGGER.info(
                     "Sleep failed: {}",
                     result.left().get()
             );

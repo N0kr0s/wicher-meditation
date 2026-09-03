@@ -1,4 +1,4 @@
-package com.example.examplemod.client;
+package com.nokros.wichermeditation.client;
 
 public class MeditationClientState {
 
@@ -10,7 +10,7 @@ public class MeditationClientState {
         meditationSleep = true;
 
         System.out.println(
-                "[ExampleMod] Meditation flag TRUE"
+                "[WicherMeditation] Meditation flag TRUE"
         );
     }
 
@@ -20,7 +20,7 @@ public class MeditationClientState {
         meditationSleep = false;
 
         System.out.println(
-                "[ExampleMod] Meditation flag FALSE"
+                "[WicherMeditation] Meditation flag FALSE"
         );
     }
 

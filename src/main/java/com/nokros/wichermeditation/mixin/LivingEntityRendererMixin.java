@@ -1,7 +1,7 @@
-package com.example.examplemod.mixin;
+package com.nokros.wichermeditation.mixin;
 
 
-import com.example.examplemod.client.MeditationClientState;
+import com.nokros.wichermeditation.client.MeditationClientState;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -25,7 +25,7 @@ public class LivingEntityRendererMixin {
                             "Lnet/minecraft/world/entity/LivingEntity;hasPose(Lnet/minecraft/world/entity/Pose;)Z"
             )
     )
-    private boolean examplemod$changeSleepPose(
+    private boolean wichermeditation$changeSleepPose(
             LivingEntity entity,
             Pose pose
     ) {

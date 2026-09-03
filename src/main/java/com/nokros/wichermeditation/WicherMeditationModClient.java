@@ -1,9 +1,9 @@
-package com.example.examplemod;
+package com.nokros.wichermeditation;
 
 
-import com.example.examplemod.client.MeditationAnimationController;
-import com.example.examplemod.client.MeditationMovementController;
-import com.example.examplemod.client.MeditationSleepController;
+import com.nokros.wichermeditation.client.MeditationAnimationController;
+import com.nokros.wichermeditation.client.MeditationMovementController;
+import com.nokros.wichermeditation.client.MeditationSleepController;
 
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationFactory;
@@ -25,18 +25,18 @@ import org.lwjgl.glfw.GLFW;
 
 
 @EventBusSubscriber(
-        modid = ExampleMod.MODID,
+        modid = WicherMeditationMod.MODID,
         value = Dist.CLIENT
 )
-public class ExampleModClient {
+public class WicherMeditationModClient {
 
 
 
     public static final KeyMapping MEDITATE =
             new KeyMapping(
-                    "key.examplemod.meditate",
+                    "key.wichermeditation.meditate",
                     GLFW.GLFW_KEY_G,
-                    "key.categories.examplemod"
+                    "key.categories.wichermeditation"
             );
 
 
