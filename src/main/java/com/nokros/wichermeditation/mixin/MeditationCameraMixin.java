@@ -1,5 +1,6 @@
 package com.nokros.wichermeditation.mixin;
 
+import com.nokros.wichermeditation.Config;
 import com.nokros.wichermeditation.client.MeditationAnimationController;
 import com.zigythebird.playeranim.accessors.IAnimatedPlayer;
 import net.minecraft.client.Camera;
@@ -24,7 +25,7 @@ public abstract class MeditationCameraMixin {
     @Inject(method = "setup", at = @At("TAIL"))
     private void wichermeditation$followHead(BlockGetter level, Entity entity, boolean detached,
                                            boolean reverse, float partialTick, CallbackInfo ci) {
-        if (detached || !(entity instanceof LocalPlayer player) || player != Minecraft.getInstance().player) {
+        if (detached || !Config.FIRST_PERSON_ANIMATION.get() || !(entity instanceof LocalPlayer player) || player != Minecraft.getInstance().player) {
             return;
         }
 

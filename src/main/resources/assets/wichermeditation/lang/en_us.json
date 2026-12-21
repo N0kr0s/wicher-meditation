@@ -1,4 +1,9 @@
 {
   "key.wichermeditation.meditate": "Meditate",
-  "key.categories.wichermeditation": "Witcher Meditation"
+  "key.categories.wichermeditation": "Witcher Meditation",
+  "wichermeditation.configuration.title": "%s Settings",
+  "wichermeditation.configuration.section.wichermeditation.client.toml": "%s",
+  "wichermeditation.configuration.section.wichermeditation.client.toml.title": "%s Settings",
+  "wichermeditation.configuration.firstPersonAnimation": "First-person animation",
+  "wichermeditation.configuration.firstPersonAnimation.tooltip": "Lower the camera and show both arms during meditation. Third-person animation is unaffected."
 }

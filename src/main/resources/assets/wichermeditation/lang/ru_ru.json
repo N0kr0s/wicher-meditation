@@ -1,4 +1,9 @@
 {
   "key.wichermeditation.meditate": "Медитировать",
-  "key.categories.wichermeditation": "Witcher Meditation"
+  "key.categories.wichermeditation": "Witcher Meditation",
+  "wichermeditation.configuration.title": "Настройки %s",
+  "wichermeditation.configuration.section.wichermeditation.client.toml": "%s",
+  "wichermeditation.configuration.section.wichermeditation.client.toml.title": "Настройки %s",
+  "wichermeditation.configuration.firstPersonAnimation": "Анимация от первого лица",
+  "wichermeditation.configuration.firstPersonAnimation.tooltip": "Во время медитации камера опускается и видны обе руки. Вид от третьего лица не меняется."
 }

@@ -17,7 +17,12 @@ import net.minecraft.client.Minecraft;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
@@ -29,11 +34,16 @@ import org.lwjgl.glfw.GLFW;
 
 
 
+@Mod(value = WicherMeditationMod.MODID, dist = Dist.CLIENT)
 @EventBusSubscriber(
         modid = WicherMeditationMod.MODID,
         value = Dist.CLIENT
 )
 public class WicherMeditationModClient {
+    public WicherMeditationModClient(ModContainer container) {
+        container.registerConfig(ModConfig.Type.CLIENT, Config.SPEC);
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+    }
 
 
 
@@ -51,6 +61,12 @@ public class WicherMeditationModClient {
         if (event.getEntity() != mc.player || mc.getCameraEntity() != mc.player
                 || !mc.options.getCameraType().isFirstPerson() || !mc.player.isSleeping()
                 || !MeditationClientState.isMeditating()) {
+            return;
+        }
+
+        if (!Config.FIRST_PERSON_ANIMATION.get()) {
+            // Vanilla still renders the sleeping camera entity in first person.
+            event.setCanceled(true);
             return;
         }
 
@@ -127,7 +143,8 @@ public class WicherMeditationModClient {
                     1000,
                     player -> {
                         var layer = new PlayerAnimationController(player, (controller, state, setter) -> PlayState.CONTINUE);
-                        layer.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
+                        layer.setFirstPersonModeHandler(animation -> Config.FIRST_PERSON_ANIMATION.get()
+                                ? FirstPersonMode.THIRD_PERSON_MODEL : FirstPersonMode.NONE);
                         layer.setFirstPersonConfiguration(new FirstPersonConfiguration()
                                 .setShowLeftArm(true).setShowRightArm(true)
                                 .setShowLeftItem(false).setShowRightItem(false));
