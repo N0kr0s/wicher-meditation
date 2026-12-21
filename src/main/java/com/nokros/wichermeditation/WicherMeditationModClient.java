@@ -14,6 +14,10 @@ import com.zigythebird.playeranimcore.enums.PlayState;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.InBedChatScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -29,6 +33,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import org.lwjgl.glfw.GLFW;
 
@@ -54,6 +59,23 @@ public class WicherMeditationModClient {
                     "key.categories.wichermeditation"
             );
 
+
+    @SubscribeEvent
+    public static void labelMeditationButton(ScreenEvent.Render.Pre event) {
+        // The server can confirm meditation after the sleep screen has opened.
+        if (!(event.getScreen() instanceof InBedChatScreen screen) || !MeditationClientState.isMeditating()) {
+            return;
+        }
+
+        for (var child : screen.children()) {
+            if (child instanceof Button button
+                    && button.getMessage().getContents() instanceof TranslatableContents text
+                    && text.getKey().equals("multiplayer.stopSleeping")) {
+                button.setMessage(Component.translatable("wichermeditation.exit"));
+                return;
+            }
+        }
+    }
 
     @SubscribeEvent
     public static void renderSleepingArms(RenderPlayerEvent.Pre event) {

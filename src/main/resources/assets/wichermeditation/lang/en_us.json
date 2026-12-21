@@ -1,5 +1,6 @@
 {
   "key.wichermeditation.meditate": "Meditate",
+  "wichermeditation.exit": "Exit Meditation",
   "key.categories.wichermeditation": "Witcher Meditation",
   "wichermeditation.configuration.title": "%s Settings",
   "wichermeditation.configuration.section.wichermeditation.client.toml": "%s",

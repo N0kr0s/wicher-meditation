@@ -1,6 +1,7 @@
 {
   "fml.menu.mods.info.description.wichermeditation": "Нажмите G, чтобы медитировать без кровати. Точка возрождения останется прежней.\n\nВо время медитации сервер считает вас спящим. Вы можете пропустить ночь вместе с теми, кто лёг в кровать.\n\nАнимацию от первого лица можно отключить в настройках мода.",
   "key.wichermeditation.meditate": "Медитировать",
+  "wichermeditation.exit": "Выйти из медитации",
   "key.categories.wichermeditation": "Witcher Meditation",
   "wichermeditation.configuration.title": "Настройки %s",
   "wichermeditation.configuration.section.wichermeditation.client.toml": "%s",
