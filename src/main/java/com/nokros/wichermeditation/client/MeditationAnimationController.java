@@ -85,6 +85,10 @@ public class MeditationAnimationController {
 
 
 
+    public static PlayerAnimationController getController(LocalPlayer player) {
+        return (PlayerAnimationController) PlayerAnimationAccess.getPlayerAnimationLayer(player, ANIMATION_LAYER);
+    }
+
     private static void play(ResourceLocation animation) {
 
 
@@ -97,13 +101,7 @@ public class MeditationAnimationController {
 
 
 
-        var controller =
-                (PlayerAnimationController)
-                        PlayerAnimationAccess
-                                .getPlayerAnimationLayer(
-                                        player,
-                                        ANIMATION_LAYER
-                                );
+        var controller = getController(player);
 
 
         if(controller == null) {
