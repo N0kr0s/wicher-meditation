@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.nokros.wichermeditation.mixin",
+  "compatibilityLevel": "JAVA_21",
+
+  "client": [
+    "MeditationCameraMixin",
+    "LivingEntityRendererMixin"
+  ],
+
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

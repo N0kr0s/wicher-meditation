@@ -1,4 +1,0 @@
-/time set night
-/time set noon
-/time set
-/time set midnight
