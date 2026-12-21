@@ -26,9 +26,13 @@ public class MeditationHandler {
 
         BlockPos pos = player.blockPosition();
 
-
-        Either<Player.BedSleepingProblem, Unit> result =
-                player.startSleepInBed(pos);
+        MeditationData.allowStart(player.getUUID());
+        Either<Player.BedSleepingProblem, Unit> result;
+        try {
+            result = player.startSleepInBed(pos);
+        } finally {
+            MeditationData.consumeStartPermission(player.getUUID());
+        }
 
 
         if (result.left().isPresent()) {

@@ -1,6 +1,7 @@
 package com.nokros.wichermeditation;
 
 import com.nokros.wichermeditation.sleep.SleepEvents;
+import com.nokros.wichermeditation.network.MeditationNetwork;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -18,6 +19,7 @@ public class WicherMeditationMod {
 
     public WicherMeditationMod(IEventBus modBus, ModContainer container) {
 
+        modBus.addListener(MeditationNetwork::register);
         NeoForge.EVENT_BUS.register(new SleepEvents());
 
     }

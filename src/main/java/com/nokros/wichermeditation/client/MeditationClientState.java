@@ -24,6 +24,21 @@ public class MeditationClientState {
         );
     }
 
+    public static void handleServerState(boolean started) {
+        if (started) {
+            MeditationMovementController.unlock();
+            start();
+            return;
+        }
+
+        if (meditationSleep || MeditationMovementController.isLocked()) {
+            MeditationAnimationController.playOut();
+        } else {
+            MeditationMovementController.unlock();
+        }
+        stop();
+    }
+
 
     public static boolean isMeditating() {
 

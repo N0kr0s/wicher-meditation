@@ -182,31 +182,14 @@ WicherMeditationModClient.java
 GLFW_KEY_G
 ```
 
-Когда игрок нажимает G:
+После нажатия G клиент запускает анимацию и через 40 тиков отправляет
+`MeditationRequestPayload`. Сервер получает игрока из контекста пакета
+и вызывает `MeditationHandler.meditate(serverPlayer)`. Клиент узнаёт
+результат через `MeditationStatePayload`.
 
-Получается настоящий серверный игрок:
-
-```java
-mc.getSingleplayerServer()
-        .getPlayerList()
-        .getPlayer(mc.player.getUUID());
-```
-
-После этого:
-
-```java
-MeditationHandler.meditate(serverPlayer);
-```
-
-запускает сон.
-
-Если сон успешно стартовал:
-
-```java
-MeditationClientState.start();
-```
-
-включается клиентский флаг.
+При входе в медитацию обработчик `PlayerSetSpawnEvent` блокирует установку
+точки возрождения на месте игрока. При обычном сне кровать по-прежнему
+устанавливает точку возрождения.
 
 ---
 
@@ -544,25 +527,22 @@ RendererMixin ловит Pose.SLEEPING
 
 # Важные ограничения текущей реализации
 
-## Работает только Singleplayer
+## Мультиплеер
 
-Причина:
-
-```java
-mc.getSingleplayerServer()
-```
-
-Используется прямой доступ к серверному игроку.
-
-Для мультиплеера потребуется:
+Запрос медитации передаётся на сервер отдельным payload-пакетом:
 
 ```
-Client -> Packet -> Server -> MeditationHandler
+Client -> Packet -> Server -> MeditationHandler -> Client
 ```
+
+Сервер разрешает первоначальный вход в сон только для этого запроса. Поэтому
+обычный сон в кровати сохраняет ванильные проверки. Если медитирующий игрок и
+другие игроки удовлетворяют `playersSleepingPercentage`, серверная механика сна
+проматывает время и пробуждает всех спящих игроков.
 
 ---
 
-## MeditationData сейчас не используется для визуального эффекта
+## MeditationData используется только сервером
 
 Есть:
 
@@ -570,13 +550,14 @@ Client -> Packet -> Server -> MeditationHandler
 Set<UUID> MEDITATING
 ```
 
-но фактически визуальный фикс работает через:
+Визуальный эффект по-прежнему работает через:
 
 ```java
 MeditationClientState
 ```
 
-`MeditationData` сейчас только серверный учёт.
+`MeditationData` хранит серверное состояние, разрешение разового входа в сон и
+очищается после завершения сна.
 
 ---
 

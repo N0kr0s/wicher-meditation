@@ -45,8 +45,6 @@ public class WicherMeditationModClient {
             );
 
 
-
-
     @SubscribeEvent
     public static void renderSleepingArms(RenderPlayerEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
