@@ -46,7 +46,11 @@ authors="Norkos"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Example mod description.
+Press G to meditate without a bed. Your respawn point stays the same.
+
+On servers, meditating players count toward the sleep requirement to skip the night, just like players in beds.
+
+You can turn off the first-person animation in the mod settings.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
@@ -61,7 +65,7 @@ config="wicher_meditation.mixins.json"
 # The coremods config file path is not configurable and is always loaded from META-INF/coremods.json
 
 # A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
-[[dependencies.wicher_meditation]] #optional
+[[dependencies.${mod_id}]]
     # the modid of the dependency
     modId="neoforge" #mandatory
     # The type of the dependency. Can be one of "required", "optional", "incompatible" or "discouraged" (case insensitive).
@@ -80,13 +84,20 @@ config="wicher_meditation.mixins.json"
     side="BOTH"
 
 # Here's another dependency
-[[dependencies.wicher_meditation]]
+[[dependencies.${mod_id}]]
     modId="minecraft"
     type="required"
     # This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="player_animation_library"
+    type="required"
+    versionRange="[1.1.2,)"
+    ordering="NONE"
+    side="CLIENT"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
